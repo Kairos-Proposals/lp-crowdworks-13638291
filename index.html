@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairosからのご提案 | 心斎橋 美容室＆アイサロン 公式サイト制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --charcoal:#2b2b2b;
+    --shell:#faf6f0;
+    --shell-dim:#f1ebe1;
+    --gold:#c7a467;
+    --gold-deep:#a9854a;
+    --blush:#e7b6b0;
+    --line:#ddd2bd;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--shell);
+    color:var(--ink);
+    line-height:1.85;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-weight:700;
+    letter-spacing:.02em;
+  }
+  .en{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:.08em;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(199,164,103,.18), transparent 45%),
+      repeating-linear-gradient(135deg, rgba(199,164,103,.07) 0px, rgba(199,164,103,.07) 2px, transparent 2px, transparent 42px),
+      var(--ink);
+    color:var(--shell);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .lash-cluster{
+    position:absolute;
+    right:-40px;
+    top:50%;
+    transform:translateY(-50%);
+    width:300px;
+    height:300px;
+    pointer-events:none;
+  }
+  .lash{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:3px;
+    height:150px;
+    background:linear-gradient(to top, var(--gold), transparent);
+    border-radius:50% 50% 0 0;
+    transform-origin:bottom center;
+    opacity:.75;
+  }
+  .lash:nth-child(1){transform:rotate(-55deg) scaleY(.6);}
+  .lash:nth-child(2){transform:rotate(-38deg) scaleY(.75);}
+  .lash:nth-child(3){transform:rotate(-20deg) scaleY(.9);}
+  .lash:nth-child(4){transform:rotate(-2deg) scaleY(1);}
+  .lash:nth-child(5){transform:rotate(16deg) scaleY(.9);}
+  .lash:nth-child(6){transform:rotate(34deg) scaleY(.75);}
+  .lash:nth-child(7){transform:rotate(52deg) scaleY(.6);}
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    padding:0 28px;
+    max-width:1080px;
+    margin:0 auto;
+    width:100%;
+  }
+  .tagline-small{
+    display:inline-block;
+    font-size:.78rem;
+    letter-spacing:.35em;
+    color:var(--gold);
+    border:1px solid rgba(199,164,103,.5);
+    padding:7px 18px;
+    border-radius:30px;
+    margin-bottom:34px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 5.4vw, 4rem);
+    line-height:1.5;
+    margin-bottom:26px;
+  }
+  .hero h1 span{
+    color:var(--gold);
+  }
+  .hero p.lead{
+    font-size:1rem;
+    color:#d8cfc2;
+    max-width:520px;
+    margin-bottom:46px;
+    font-weight:300;
+  }
+  .hero-footer{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    align-items:center;
+    font-size:.85rem;
+    color:#b9af9e;
+  }
+  .hero-footer strong{
+    color:var(--shell);
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.4rem;
+    font-weight:600;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:28px;
+    font-size:.72rem;
+    letter-spacing:.3em;
+    color:#8a8070;
+    z-index:2;
+  }
+  /* ===== SECTION COMMON ===== */
+  section{
+    padding:110px 0;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--gold-deep);
+    font-size:1.1rem;
+    margin-bottom:14px;
+    letter-spacing:.06em;
+  }
+  .sec-title{
+    font-size:clamp(1.5rem,3.4vw,2.3rem);
+    margin-bottom:46px;
+    max-width:720px;
+  }
+  .wave-top{
+    position:absolute;
+    top:-1px; left:0; right:0;
+    height:64px;
+    background:var(--shell);
+    border-radius:50% 50% 0 0/100% 100% 0 0;
+  }
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--shell);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:60px;
+    align-items:start;
+  }
+  .understand-text p{
+    margin-bottom:22px;
+    color:var(--charcoal);
+    font-size:.98rem;
+  }
+  .understand-text p strong{
+    color:var(--ink);
+    border-bottom:2px solid var(--blush);
+  }
+  .point-list{
+    list-style:none;
+  }
+  .point-list li{
+    position:relative;
+    padding:22px 0 22px 34px;
+    border-bottom:1px solid var(--line);
+    font-size:.92rem;
+    color:var(--charcoal);
+  }
+  .point-list li:first-child{border-top:1px solid var(--line);}
+  .point-list li::before{
+    content:"";
+    position:absolute;
+    left:0; top:30px;
+    width:14px; height:14px;
+    border:2px solid var(--gold);
+    border-radius:50% 50% 50% 0;
+    transform:rotate(45deg);
+  }
+  .point-list li b{
+    display:block;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    color:var(--ink);
+    margin-bottom:4px;
+    font-size:.98rem;
+  }
+  /* ===== VALUE ===== */
+  .value{
+    background:var(--ink);
+    color:var(--shell);
+  }
+  .value .eyebrow{color:var(--gold);}
+  .value .sec-title{color:var(--shell);}
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .card{
+    background:linear-gradient(160deg, rgba(199,164,103,.08), rgba(255,255,255,.02));
+    border:1px solid rgba(199,164,103,.3);
+    border-radius:4px;
+    padding:34px 30px;
+    transition:transform .35s ease, border-color .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+  }
+  .card-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.2rem;
+    color:var(--gold);
+    display:block;
+    margin-bottom:14px;
+  }
+  .card h3{
+    font-size:1.08rem;
+    margin-bottom:12px;
+    color:var(--shell);
+  }
+  .card p{
+    font-size:.88rem;
+    color:#c9c0b1;
+    font-weight:300;
+  }
+  /* ===== FLOW ===== */
+  .flow{
+    background:var(--shell-dim);
+  }
+  .timeline{
+    position:relative;
+    padding-left:40px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:9px; top:6px; bottom:6px;
+    width:1px;
+    background:linear-gradient(to bottom, var(--gold), var(--line));
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:50px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-40px; top:4px;
+    width:19px; height:19px;
+    background:var(--shell-dim);
+    border:3px solid var(--gold);
+    border-radius:50%;
+  }
+  .tl-phase{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--gold-deep);
+    font-size:.95rem;
+    margin-bottom:6px;
+  }
+  .tl-item h4{
+    font-size:1.08rem;
+    margin-bottom:8px;
+  }
+  .tl-item p{
+    font-size:.88rem;
+    color:var(--charcoal);
+    max-width:560px;
+  }
+  .budget-box{
+    margin-top:60px;
+    border:1px solid var(--gold);
+    border-radius:6px;
+    padding:30px 32px;
+    background:var(--shell);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .budget-box .label{
+    font-size:.85rem;
+    color:var(--charcoal);
+    letter-spacing:.1em;
+  }
+  .budget-box .amount{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem;
+    color:var(--gold-deep);
+  }
+  /* ===== CLOSING ===== */
+  .closing{
+    background:var(--ink);
+    color:var(--shell);
+    text-align:center;
+    padding:130px 0 100px;
+  }
+  .closing .eyebrow{color:var(--gold); justify-content:center; display:flex;}
+  .closing h2{
+    font-size:clamp(1.6rem,4vw,2.6rem);
+    max-width:700px;
+    margin:0 auto 26px;
+    line-height:1.6;
+  }
+  .closing p{
+    color:#c9c0b1;
+    max-width:520px;
+    margin:0 auto 44px;
+    font-size:.93rem;
+    font-weight:300;
+  }
+  .cta-btn{
+    display:inline-block;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:18px 48px;
+    border-radius:40px;
+    font-size:.92rem;
+    letter-spacing:.2em;
+    transition:all .3s ease;
+  }
+  .cta-btn:hover{
+    background:var(--gold);
+    color:var(--ink);
+  }
+  .signature{
+    margin-top:70px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.1rem;
+    color:#8a8070;
+    letter-spacing:.1em;
+  }
+  footer{
+    background:var(--ink);
+    color:#6b6356;
+    text-align:center;
+    font-size:.75rem;
+    padding:26px 0 40px;
+    border-top:1px solid rgba(199,164,103,.2);
+  }
+
+  @media (max-width:760px){
+    .understand-grid{grid-template-columns:1fr; gap:40px;}
+    .card-grid{grid-template-columns:1fr;}
+    .lash-cluster{opacity:.5; width:220px; height:220px;}
+    section{padding:80px 0;}
+    .budget-box{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="lash-cluster">
+    <div class="lash"></div>
+    <div class="lash"></div>
+    <div class="lash"></div>
+    <div class="lash"></div>
+    <div class="lash"></div>
+    <div class="lash"></div>
+    <div class="lash"></div>
+  </div>
+  <div class="hero-inner">
+    <span class="tagline-small en">PROPOSAL FROM KAIROS</span>
+    <h1>削ぎ落とすほど、<br>美しさは<span>際立つ</span>。<br>心斎橋に生まれる新基準を、サイトにも。</h1>
+    <p class="lead">ショートヘアと縮毛矯正の確かな技術、まつげ・眉毛の繊細な仕上がり――<br>
+    直線と曲線、ふたつの美を併せ持つサロンのための公式サイトを、Kairosがご提案いたします。</p>
+    <div class="hero-footer">
+      <span><strong class="en">Kairos</strong> × KeyAg.</span>
+      <span>｜ 大阪・心斎橋 美容室＆アイサロン 新規オープン</span>
+    </div>
+  </div>
+  <div class="scroll-cue en">SCROLL ▾</div>
+</header>
+
+<!-- UNDERSTANDING -->
+<section class="understand">
+  <div class="wrap">
+    <div class="eyebrow en">Our Understanding</div>
+    <h2 class="sec-title">「集客サイト頼み」から、<br class="mobile-break">自分たちの言葉で語れる場所へ。</h2>
+    <div class="understand-grid">
+      <div class="understand-text">
+        <p>10月末のオープンに向けて、<strong>ブランディングと公式情報の集約</strong>を目的に公式サイトを立ち上げたい——。そのご相談、とても腰を据えた判断だと感じました。</p>
+        <p>貴サロンは「お手頃価格のショート＆縮毛矯正」という<strong>間口の広い強み</strong>と、「高技術×モチの良いまつげ・眉毛専門メニュー」という<strong>専門性の高い強み</strong>を併せ持っています。この二つの異なる魅力を、ひとつのサイトの中で混ぜずに、それぞれの説得力を保ったまま伝える設計が必要だと考えました。</p>
+        <p>さらに、オープン後は<strong>ご自身でメニューや価格、お知らせを更新</strong>したいというご要望。制作して終わりではなく、その先の運用まで見据えたツール選定とページ構成が鍵になります。</p>
+      </div>
+      <ul class="point-list">
+        <li><b>二つの顔を持つサロン</b>ヘアとアイ、異なるターゲット導線を整理し、どちらの顧客にも迷わせない構成へ。</li>
+        <li><b>トレンドに敏感な10〜30代</b>情報量より、世界観と写真の見せ方で惹きつける設計。</li>
+        <li><b>自走できる更新のしやすさ</b>STUDIOやWordPressでの構築を前提に、専門知識がなくても触れる設計。</li>
+        <li><b>10月末オープンという期限</b>逆算したスケジュール管理と、素材提供を前提にした効率的な制作フロー。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="value">
+  <div class="wave-top"></div>
+  <div class="wrap">
+    <div class="eyebrow en">What Kairos Offers</div>
+    <h2 class="sec-title">Kairosがご提供できること</h2>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-num en">01</span>
+        <h3>ヘア×アイ、二軸のデザイン設計</h3>
+        <p>トップページで二つの強みを提示しつつ、メニューページでは「ヘア」「アイラッシュ・アイブロウ」を明確に分離。どちらの目的のお客様も迷わない導線を設計します。</p>
+      </div>
+      <div class="card">
+        <span class="card-num en">02</span>
+        <h3>STUDIO／WordPressでの構築</h3>
+        <p>納品後にメニューや価格、お知らせをご自身で更新できることを前提に、管理しやすい構造でコーディング。ツールは貴社のご希望に合わせてご提案します。</p>
+      </div>
+      <div class="card">
+        <span class="card-num en">03</span>
+        <h3>素材を活かすビジュアル構成</h3>
+        <p>ロゴ・店内写真・スタイル写真をお預かりし、トレンド感のあるレイアウトとタイポグラフィで「お手頃なのに上質」という印象に仕上げます。</p>
+      </div>
+      <div class="card">
+        <span class="card-num en">04</span>
+        <h3>全ページ モバイル最適化</h3>
+        <p>10〜30代のお客様は多くがスマートフォンから閲覧します。予約導線・アクセス情報まで、スマホでの見やすさを最優先に設計します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow">
+  <div class="wrap">
+    <div class="eyebrow en">Process & Schedule</div>
+    <h2 class="sec-title">進め方とスケジュールの目安</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-phase en">Step 01</div>
+        <h4>ヒアリング・要件整理</h4>
+        <p>コンセプト、ターゲット、ご用意いただく素材・テキストを確認し、ページ構成（全6ページ）とツールを確定します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase en">Step 02</div>
+        <h4>デザイン制作</h4>
+        <p>トップページのデザイン案を先にご確認いただき、方向性をすり合わせた上で全ページへ展開します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase en">Step 03</div>
+        <h4>構築・コーディング</h4>
+        <p>STUDIOまたはWordPressにて実装。予約ページは外部予約サイトへの導線として設置します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase en">Step 04</div>
+        <h4>確認・微調整・公開</h4>
+        <p>表示確認、文言の微調整を経て、10月末のオープンに合わせて公開します。</p>
+      </div>
+    </div>
+    <div class="budget-box">
+      <div>
+        <div class="label en">ESTIMATE / お見積り目安</div>
+        <div class="amount">¥48,000〜<span style="font-size:1rem;"> (税別・手数料込)</span></div>
+      </div>
+      <div style="font-size:.85rem; color:var(--charcoal); max-width:320px;">
+        全6ページ・デザイン＋コーディング込み。ツールやページ数に応じて詳細はご相談の上、確定いたします。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <div class="eyebrow en">Let's Talk</div>
+    <h2>削ぎ落とした美しさを、<br>そのままサイトのかたちに。</h2>
+    <p>10月末のオープンに向けて、残された時間は決して長くありません。まずは制作実績や進め方について、お気軽にメッセージでお聞かせください。</p>
+    <a href="#" class="cta-btn en">CONTACT KAIROS</a>
+    <div class="signature">Kairos — Web制作・システム開発チーム</div>
+  </div>
+</section>
+
+<footer>
+  © Kairos. Proposal for KeyAg. — Hair & Eye Salon Official Website Project.
+</footer>
+
+</body>
+</html>
